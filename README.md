@@ -2,6 +2,8 @@
 
 一个离线运行的 WeKit Java 脚本。点击微信聊天输入框的原生发送按钮时，它按当前会话和词库规则转换普通文本，再由微信完成发送。首次加载时自动转换关闭，私聊默认允许，群聊默认关闭。
 
+实测环境为微信国内版 `v8.0.8.1`，WeKit 为测试时使用的 `master` 构建（设备报告 `git+0ffd8598`）。已验证设置指令、预览和自聊发送。
+
 ## 安装
 
 1. 从 [GitHub Releases](https://github.com/LiYH2008/WeKit-NekoAssistant/releases/latest) 下载 `wekit-neko-assistant-0.1.0.zip` 并解压。
@@ -17,7 +19,7 @@
 
    WeKit 的数据位置因构建而异，路径区分大小写。主微信实例通常是 Android 用户 `0`。
 
-   - `master` 使用 `/storage/emulated/0/Android/data/com.tencent.mm/WeKit/scripts_java/`。可查阅 [master 的路径实现](https://github.com/Ujhhgtg/WeKit/blob/b51532bf3427348af824d7d704e55081fac9ca55/app/src/main/java/dev/ujhhgtg/wekit/utils/fs/KnownPaths.kt)。
+   - 源码快照 `b51532b` 使用 `/storage/emulated/0/Android/data/com.tencent.mm/WeKit/scripts_java/`。可查阅 [该快照的路径实现](https://github.com/Ujhhgtg/WeKit/blob/b51532bf3427348af824d7d704e55081fac9ca55/app/src/main/java/dev/ujhhgtg/wekit/utils/fs/KnownPaths.kt)。
    - `dev` 使用微信私有目录，单用户通常为 `/data/data/com.tencent.mm/files/wekit/scripts_java/`；双开需查看对应实例的 `/data/user/<用户 ID>/<实际包名>/files/wekit/scripts_java/`。可查阅 [dev 的路径实现](https://github.com/Ujhhgtg/WeKit/blob/af7a994fa1f68749269863fe8a79787910b4d7f9/app/src/main/java/dev/ujhhgtg/wekit/utils/fs/KnownPaths.kt)。
    - **实测 Zygisk `git+0ffd8598`** 使用 `/data/user/<用户 ID>/<实际包名>/no_backup/<UUID>/scripts_java/`。重启后整个数据目录可能迁移到新 UUID。主微信可用 `adb shell 'su -c "find /data/user/0/com.tencent.mm/no_backup -maxdepth 4 -type d -name scripts_java"'` 查找，Root ADB 可省略 `su -c`。如果普通 `files` 下只有 `wxpay_kit`，请到这里找。
 

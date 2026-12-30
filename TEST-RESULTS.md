@@ -1,5 +1,7 @@
 # 测试结果
 
+测试使用微信国内版 `v8.0.8.1`（测试者提供的版本号）。WeKit 为测试者所用的 `master` 构建，ADB 读取到 Zygisk 版本 `git+0ffd8598`（`versionCode=2284`）。
+
 | 验证 | 结果 |
 | --- | --- |
 | Java 构建 | 通过。Zulu OpenJDK 21.0.13.1、Java 8 字节码、Android API 28 类路径，启用编译警告检查。 |
