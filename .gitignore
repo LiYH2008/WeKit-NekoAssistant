@@ -1,0 +1,4 @@
+/dist/
+/script/neko-assistant/neko-settings.properties
+/script/neko-assistant/neko-settings-*.tmp
+/script/neko-assistant/disabled.flag
